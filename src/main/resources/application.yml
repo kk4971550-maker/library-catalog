@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: library-catalog
+  profiles:
+    default: dev
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-numbers-for-enums: true
+      accept-float-as-int: false
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+library:
+  loans:
+    basic-limit: ${LOAN_LIMIT_BASIC:2}
+    premium-limit: ${LOAN_LIMIT_PREMIUM:5}
+    duration-days: ${LOAN_DURATION_DAYS:14}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+logging:
+  level:
+    com.example.library: DEBUG
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  level:
+    root: INFO
+server:
+  shutdown: graceful
